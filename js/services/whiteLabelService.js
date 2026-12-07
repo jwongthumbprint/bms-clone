@@ -1,0 +1,1 @@
+four51.app.factory('WhiteLabel', function() { var replacements = [{"key":"Cost Center","value":"Invoice Location"}]; return { replacements: replacements }; });

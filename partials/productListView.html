@@ -1,0 +1,569 @@
+<style media="screen">
+	.promo-cat {
+	  margin: 12px;
+	  font-size: 18px;
+	  margin-top: 36px;
+	  line-height: normal;
+	  margin-bottom: 10px;
+	}
+	.promo-label {
+	  display: flex;
+	}
+	.promo-img {
+	  padding-top: 5px;
+	}
+	.promo-text {
+	  padding-left: 10px;
+	  padding-top: 10px;
+	  font-weight: 500;
+	}
+	.divider {
+	  height: 1px;
+	  background-color: rgba(0, 0, 0, 0.12);
+	  width: 100%;
+	  margin-bottom: 14px;
+	}
+	.promo-button {
+	  background: transparent;
+	  border: none;
+	  padding: 5px 10px;
+	  min-width: 200px;
+	}
+	.promo-img-blue {
+	    height: 38px;
+        left: 9px;
+	}
+	.promo-img-blue-active {
+	  display: block !important;
+	  position: absolute;
+	  top: 10px;
+	  left: 10px;
+	  z-index: 99;
+	}
+	.promo-img-blue-inactive {
+	  display: none;
+	}
+	.promo-button:hover {
+	  background-color: rgba(0, 0, 0, 0.04);
+	}
+	.promo-button-active {
+	  color: rgb(53, 119, 212) !important;
+	  opacity: 0.7 !important;
+	  font-weight: 400 !important;
+	}
+	.cat-ul {
+	  display: flex;
+	  gap: 40px;
+	  align-items: flex-start;
+	}
+	
+	.cat-ul > li:last-child {
+	  flex: 1;
+	  min-width: 0;
+	}
+	.promo-text:active {
+	  opacity: 0.7 !important;
+  }
+  .promo-text:focus {
+	opacity: 0.7 !important;
+  }
+	.promo-img {
+      height: 40px;
+  }
+  
+  /* Fix single product item layout */
+  .panel-product-list ul li.inline.gallery {
+    max-width: 320px;
+    min-width: 280px;
+    flex: 0 0 auto;
+  }
+  
+  .panel-product-list ul li.inline.gallery .well {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+	@media screen and (max-width: 768px) {
+	  .cat-ul {
+	    flex-direction: column;
+	    gap: 0;
+	  }
+
+	  .cat-sidebar-li {
+	    max-width: 100% !important;
+	    width: 100%;
+	  }
+
+	  .cat-sidebar-inner {
+	    min-width: unset !important;
+	    display: flex !important;
+	    flex-direction: row;
+	    overflow-x: auto;
+	    -webkit-overflow-scrolling: touch;
+	    padding: 8px 4px;
+	    gap: 4px;
+	    width: 100%;
+	    box-sizing: border-box;
+	  }
+
+	  .cat-sidebar-inner .promo-cat,
+	  .cat-sidebar-inner .divider,
+	  .cat-sidebar-inner br {
+	    display: none;
+	  }
+
+	  .cat-sidebar-inner > div {
+	    flex-shrink: 0;
+	  }
+
+	  .promo-button {
+	    min-width: unset;
+	    padding: 6px 10px;
+	  }
+
+	  .promo-label {
+	    flex-direction: column;
+	    align-items: center;
+	    gap: 2px;
+	  }
+
+	  .promo-img,
+	  .promo-img-blue {
+	    height: 28px !important;
+	    padding-top: 0;
+	    left: 0;
+	  }
+
+	  .promo-text {
+	    padding-left: 0 !important;
+	    padding-top: 0 !important;
+	    font-size: 11px;
+	    text-align: center;
+	  }
+
+	  .panel-product-list ul li.inline.gallery {
+	    max-width: 100%;
+	    min-width: unset;
+	    margin: 10px !important;
+	  }
+	}
+  </style>
+
+<!-- PRINT CATEGORIES back button -->
+<div class=""
+     ng-show="(currentCategory.InteropID === 'BMS_One_Sided_Flyers'
+           || currentCategory.InteropID === 'BMS_Two_Sided_Flyers'
+           || currentCategory.InteropID === 'BMS_Postcards'
+           || currentCategory.InteropID === 'BMS_Tri_Folds'
+           || currentCategory.InteropID === 'BMS_Envelopes') && productCount > 0">
+	<div style="padding-top: 15px;">
+	  <a href back-step class="back" style="text-decoration: none;">
+		<button class="btn btn-info btn-block btn-md text-center add-to-cart-button apparel-btn" style="width: 100px;">
+      <i class="fa fa-arrow-left navArrow"></i> Back
+    </button>
+	  </a>
+	</div>
+</div>
+
+<!-- Standard product list (no BMS apparel categories) -->
+<div class=""
+     ng-hide="(currentCategory.InteropID === 'BMS_Cat_Apparel_Prime'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_Prime_Mens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_Prime_Womens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_Prime_Headwear'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_MTO'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_MTO_Mens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_MTO_Womens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_MTO_Headwear') || ((!isActive('catalog') && productCount === 0))">
+	<div style="padding-top: 15px;" ng-hide="isActive('catalog')">
+	  <a href back-step class="back" style="text-decoration: none;">
+		<button class="btn btn-info btn-block btn-md text-center add-to-cart-button apparel-btn" style="width: 100px;">
+      <i class="fa fa-arrow-left navArrow"></i> Back
+    </button>
+	  </a>
+	</div>
+  <div ng-show="productCount > settings.pageSize">
+    <pagination page="settings.currentPage"
+                max-size="200"
+                rotate="false"
+                boundary-links="true"
+                total-items="productCount"
+                items-per-page="settings.pageSize"
+                direction-links="true"
+                previous-text="{{'Previous' | xlat}}"
+                next-text="{{'Next' | xlat}}"
+                first-text="{{'First' | xlat}}"
+                last-text="{{'Last' | xlat}}"></pagination>
+  </div>
+  <div class="panel-product-list no-panels" ng-show="currentCategory.InteropID">
+    <nav class="nav">
+      <div class="row view-form-icon"
+           ng-show="currentCategory.SortOptions.length > 0"
+           style="display: flex;justify-content: center;">
+        <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+          <label>{{'Sort by' | r | xlat}}</label>
+          <select class="form-control"
+                  ng-options="option.SortValue as (option.Display | xlat) for option in currentCategory.SortOptions"
+                  ng-model="sort">
+            <option value=""></option>
+          </select>
+          <i class="fa fa-sort"></i>
+        </div>
+      </div>
+      <ul style="display: flex; justify-content: center; flex-wrap: wrap;">
+        <loadingindicator ng-show="searchLoading"
+                          title="{{'Please wait while we fetch all products' | r | xlat}}"></loadingindicator>
+        <li class="inline gallery"
+            id="451_lst_prod"
+            ng-repeat="product in products | paginate:(settings.currentPage-1) * settings.pageSize | limitTo:settings.pageSize | orderBy:sorter:direction"
+            style="margin: 20px;">
+          <div class="well" style="border:none; border-radius: 30px;">
+            <shortproductviewgallery p="product" user="user"></shortproductviewgallery>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div ng-show="productCount > settings.pageSize">
+    <pagination page="settings.currentPage"
+                max-size="10"
+                rotate="false"
+                boundary-links="true"
+                total-items="productCount"
+                items-per-page="settings.pageSize"
+                direction-links="true"
+                previous-text="{{'Previous' | xlat}}"
+                next-text="{{'Next' | xlat}}"
+                first-text="{{'First' | xlat}}"
+                last-text="{{'Last' | xlat}}"></pagination>
+  </div>
+</div>
+
+<!-- PRIME APPAREL side nav -->
+<div class=""
+     ng-show="(currentCategory.InteropID === 'BMS_Cat_Apparel_Prime'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_Prime_Mens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_Prime_Womens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_Prime_Headwear') && productCount > 0">
+	<div style="padding-top: 15px;">
+	  <a href back-step class="back" style="text-decoration: none;">
+		<button class="btn btn-info btn-block btn-md text-center add-to-cart-button apparel-btn" style="width: 100px;">
+      <i class="fa fa-arrow-left navArrow"></i> Back
+    </button>
+	  </a>
+	</div>
+	<ul class="cat-ul">
+	  <li class="cat-sidebar-li" style="max-width: 197px;">
+		<div class="cat-sidebar-inner col-xs-12 col-sm-12 col-md-3 col-lg-2" style="min-width: 197px;">
+		  <div class="">
+			<h2 class="promo-cat">CATEGORIES</h2>
+		  </div>
+		  <hr class="divider">
+
+		  <!-- Prime: All Apparel -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_Prime">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="prime_all">
+				  <img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_Prime')"
+               src="https://thumbprint.com/four51_images/BMS_All_Apparel_icon_grey.svg"
+               alt="All Apparel">
+				  <img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_Prime')"
+               src="https://thumbprint.com/four51_images/BMS_All_Apparel_icon_color.svg"
+               alt="All Apparel">
+				  <span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_Prime')">All Apparel</span>
+				  <span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_Prime')" style="color: rgb(0, 38, 62);padding-top: 8px;">All Apparel</span>
+				</label>
+			  </button>
+			</a>
+		  </div>
+		  <br />
+
+      <!-- Prime: Mens -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_Prime_Mens">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="prime_mens">
+				  <img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_Prime_Mens')"
+               src="https://thumbprint.com/four51_images/BMS_Mens_icon_grey.svg"
+               alt="Men">
+				  <img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_Prime_Mens')"
+               src="https://thumbprint.com/four51_images/BMS_Mens_icon_color.svg"
+               alt="Men">
+				  <span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_Prime_Mens')">Mens</span>
+				  <span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_Prime_Mens')" style="color: rgb(0, 38, 62);padding-top: 8px;">Men</span>
+				</label>
+			  </button>
+			</a>
+		  </div>
+		  <br />
+
+      <!-- Prime: Womens -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_Prime_Womens">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="prime_womens">
+				  <img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_Prime_Womens')"
+               src="https://thumbprint.com/four51_images/BMS_Womens_icon_grey.svg"
+               alt="Women">
+				  <img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_Prime_Womens')"
+               src="https://thumbprint.com/four51_images/BMS_Womens_icon_color.svg"
+               alt="Women">
+				  <span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_Prime_Womens')">Womens</span>
+				  <span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_Prime_Womens')" style="color: rgb(0, 38, 62);padding-top: 8px;">Womens</span>
+				</label>
+			  </button>
+			</a>
+		  </div>
+		  <br />
+		  
+      <!-- Prime: Headwear -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_Prime_Headwear">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="prime_headwear">
+					<img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_Prime_Headwear')"
+               src="https://thumbprint.com/four51_images/BMS_Headwear_icon_grey.svg"
+               alt="Headwear">
+					<img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_Prime_Headwear')"
+               src="https://thumbprint.com/four51_images/BMS_Headwear_icon_color.svg"
+               alt="Headwear">
+					<span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_Prime_Headwear')" style="padding-left: 8px;">Headwear</span>
+					<span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_Prime_Headwear')" style="color: rgb(0, 38, 62);padding-top: 8px;padding-left: 8px;">Headwear</span>
+				  </label>
+			  </button>
+			</a>
+		</div>
+	  </li>
+
+	  <li>
+		<div ng-show="productCount > settings.pageSize">
+		  <pagination page="settings.currentPage"
+                  max-size="100"
+                  rotate="false"
+                  boundary-links="true"
+                  total-items="productCount"
+                  items-per-page="settings.pageSize"
+                  direction-links="true"
+                  previous-text="{{'Previous' | xlat}}"
+                  next-text="{{'Next' | xlat}}"
+                  first-text="{{'First' | xlat}}"
+                  last-text="{{'Last' | xlat}}"></pagination>
+		</div>
+		<div class="panel-product-list no-panels" ng-show="currentCategory.InteropID">
+		  <nav class="nav">
+        <div class="row view-form-icon"
+             ng-show="currentCategory.SortOptions.length > 0"
+             style="display: flex;justify-content: center;">
+          <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+				<label>{{'Sort by' | r | xlat}}</label>
+				<select class="form-control"
+                ng-options="option.SortValue as (option.Display | xlat) for option in currentCategory.SortOptions"
+                ng-model="sort">
+				  <option value=""></option>
+				</select>
+				<i class="fa fa-sort" />
+			  </div>
+			</div>
+			<ul style="display: flex;justify-content: center;flex-wrap: wrap;">
+				<loadingindicator ng-show="searchLoading" />
+				<li class="inline gallery"
+            id="451_lst_prod"
+            ng-repeat="product in products | paginate:(settings.currentPage-1) * settings.pageSize | limitTo:settings.pageSize | orderBy:sorter:direction"
+            style="margin: 20px;">
+				  <div class="well" style="border:none;border-radius: 30px;">
+					<shortproductviewgallery p="product" user="user" />
+				  </div>
+				</li>
+			  </ul>
+		  </nav>
+		</div>
+		<div ng-show="productCount > settings.pageSize">
+		  <pagination page="settings.currentPage"
+                  max-size="10"
+                  rotate="false"
+                  boundary-links="true"
+                  total-items="productCount"
+                  items-per-page="settings.pageSize"
+                  direction-links="true"
+                  previous-text="{{'Previous' | xlat}}"
+                  next-text="{{'Next' | xlat}}"
+                  first-text="{{'First' | xlat}}"
+                  last-text="{{'Last' | xlat}}"></pagination>
+		</div>
+	  </li>
+	</ul>
+  </div>
+
+<!-- MTO APPAREL side nav -->
+<div class=""
+     ng-show="(currentCategory.InteropID === 'BMS_Cat_Apparel_MTO'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_MTO_Mens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_MTO_Womens'
+           || currentCategory.InteropID === 'BMS_Cat_Apparel_MTO_Headwear') && productCount > 0">
+	<div style="padding-top: 15px;">
+	  <a href back-step class="back" style="text-decoration: none;">
+		<button class="btn btn-info btn-block btn-md text-center add-to-cart-button apparel-btn" style="width: 100px;">
+      <i class="fa fa-arrow-left navArrow"></i> Back
+    </button>
+	  </a>
+	</div>
+	<ul class="cat-ul">
+	  <li class="cat-sidebar-li" style="max-width: 197px;">
+		<div class="cat-sidebar-inner col-xs-12 col-sm-12 col-md-3 col-lg-2" style="min-width: 197px;">
+		  <div class="">
+			<h2 class="promo-cat">CATEGORIES</h2>
+		  </div>
+		  <hr class="divider">
+
+		  <!-- MTO: All Apparel -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_MTO">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="mto_all">
+				  <img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_MTO')"
+               src="https://thumbprint.com/four51_images/BMS_All_Apparel_icon_grey.svg"
+               alt="All Apparel">
+				  <img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_MTO')"
+               src="https://thumbprint.com/four51_images/BMS_All_Apparel_icon_color.svg"
+               alt="All Apparel">
+				  <span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_MTO')">All Apparel</span>
+				  <span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_MTO')" style="color: rgb(0, 38, 62);padding-top: 8px;">All Apparel</span>
+				</label>
+			  </button>
+			</a>
+		  </div>
+		  <br />
+
+      <!-- MTO: Mens -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_MTO_Mens">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="mto_mens">
+				  <img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_MTO_Mens')"
+               src="https://thumbprint.com/four51_images/BMS_Mens_icon_grey.svg"
+               alt="Men">
+				  <img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_MTO_Mens')"
+               src="https://thumbprint.com/four51_images/BMS_Mens_icon_color.svg"
+               alt="Men">
+				  <span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_MTO_Mens')">Mens</span>
+				  <span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_MTO_Mens')" style="color: rgb(0, 38, 62);padding-top: 8px;">Men</span>
+				</label>
+			  </button>
+			</a>
+		  </div>
+		  <br />
+
+      <!-- MTO: Womens -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_MTO_Womens">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="mto_womens">
+				  <img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_MTO_Womens')"
+               src="https://thumbprint.com/four51_images/BMS_Womens_icon_grey.svg"
+               alt="Women">
+				  <img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_MTO_Womens')"
+               src="https://thumbprint.com/four51_images/BMS_Womens_icon_color.svg"
+               alt="Women">
+				  <span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_MTO_Womens')">Womens</span>
+				  <span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_MTO_Womens')" style="color: rgb(0, 38, 62);padding-top: 8px;">Womens</span>
+				</label>
+			  </button>
+			</a>
+		  </div>
+		  <br />
+		  
+      <!-- MTO: Headwear -->
+		  <div style="display: inline-flex;">
+			<a href="catalog/BMS_Cat_Apparel_MTO_Headwear">
+			  <button class="promo-button" type="button">
+				<label class="promo-label" for="mto_headwear">
+					<img class="promo-img"
+               ng-hide="isActive('catalog/BMS_Cat_Apparel_MTO_Headwear')"
+               src="https://thumbprint.com/four51_images/BMS_Headwear_icon_grey.svg"
+               alt="Headwear">
+					<img class="promo-img-blue"
+               ng-show="isActive('catalog/BMS_Cat_Apparel_MTO_Headwear')"
+               src="https://thumbprint.com/four51_images/BMS_Headwear_icon_color.svg"
+               alt="Headwear">
+					<span class="promo-text" ng-if="!isActive('catalog/BMS_Cat_Apparel_MTO_Headwear')" style="padding-left: 8px;">Headwear</span>
+					<span class="promo-text" ng-if="isActive('catalog/BMS_Cat_Apparel_MTO_Headwear')" style="color: rgb(0, 38, 62);padding-top: 8px;padding-left: 8px;">Headwear</span>
+				  </label>
+			  </button>
+			</a>
+		</div>
+	  </li>
+
+	  <li>
+		<div ng-show="productCount > settings.pageSize">
+		  <pagination page="settings.currentPage"
+                  max-size="100"
+                  rotate="false"
+                  boundary-links="true"
+                  total-items="productCount"
+                  items-per-page="settings.pageSize"
+                  direction-links="true"
+                  previous-text="{{'Previous' | xlat}}"
+                  next-text="{{'Next' | xlat}}"
+                  first-text="{{'First' | xlat}}"
+                  last-text="{{'Last' | xlat}}"></pagination>
+		</div>
+		<div class="panel-product-list no-panels" ng-show="currentCategory.InteropID">
+		  <nav class="nav">
+        <div class="row view-form-icon"
+             ng-show="currentCategory.SortOptions.length > 0"
+             style="display: flex;justify-content: center;">
+          <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+				<label>{{'Sort by' | r | xlat}}</label>
+				<select class="form-control"
+                ng-options="option.SortValue as (option.Display | xlat) for option in currentCategory.SortOptions"
+                ng-model="sort">
+				  <option value=""></option>
+				</select>
+				<i class="fa fa-sort" />
+			  </div>
+			</div>
+			<ul style="display: flex;justify-content: center;flex-wrap: wrap;">
+				<loadingindicator ng-show="searchLoading" />
+				<li class="inline gallery"
+            id="451_lst_prod"
+            ng-repeat="product in products | paginate:(settings.currentPage-1) * settings.pageSize | limitTo:settings.pageSize | orderBy:sorter:direction"
+            style="margin: 20px;">
+				  <div class="well" style="border:none;border-radius: 30px;">
+					<shortproductviewgallery p="product" user="user" />
+				  </div>
+				</li>
+			  </ul>
+		  </nav>
+		</div>
+		<div ng-show="productCount > settings.pageSize">
+		  <pagination page="settings.currentPage"
+                  max-size="10"
+                  rotate="false"
+                  boundary-links="true"
+                  total-items="productCount"
+                  items-per-page="settings.pageSize"
+                  direction-links="true"
+                  previous-text="{{'Previous' | xlat}}"
+                  next-text="{{'Next' | xlat}}"
+                  first-text="{{'First' | xlat}}"
+                  last-text="{{'Last' | xlat}}"></pagination>
+		</div>
+	  </li>
+	</ul>
+  </div>
+

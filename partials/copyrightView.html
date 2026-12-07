@@ -1,0 +1,99 @@
+<style>
+.footer-ul li {
+    font-size: 15px;
+    color: white;
+}
+.footer-ul li:hover {
+    text-decoration: underline;
+}
+</style>
+<footer class="container copyright-view footerBox" style="background-color: #1e3f75; clear: both; display: block; width: 100%; flex-basis: 100%;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-left: 15%; margin-right: 15%; align-items: flex-start;">
+        <!-- Column for the image -->
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;">
+            <img src="https://www.bmscat.com/wp-content/uploads/2025/01/BMS-CAT-Logo-no-tagline-or-phone-475x300.png" style="max-width: 250px;">
+        </div>
+
+<!-- Column for the first ul -->
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+    <ul class="footer-ul" style="list-style-type: none; padding: 0; margin: 0; font-size: 1.5em; color: #00268EBF;">
+        <li style="margin-bottom: 20px; font-size: 20px; font-weight: 600;text-decoration: none;">Collections</li>
+        <li style="margin-bottom: 10px;">
+            <a href="catalog/BMS_Cat_Apparel" style=" color: inherit;">Apparel</a>
+        </li>
+        <li style="margin-bottom: 10px;">
+            <a href="catalog/BMS_Cat_Print" style=" color: inherit;">Print</a>
+        </li>
+        <li style="margin-bottom: 10px;">
+            <a href="catalog/BMS_Cat_Promo" style=" none; color: inherit;">Promo</a>
+        </li>
+    </ul>
+</div>
+
+
+        <!-- Column for the second ul -->
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+            <ul class="footer-ul" style="list-style-type: none; padding: 0; margin: 0; font-size: 1.5em; color: #00268EBF;">
+                <li style="margin-bottom: 20px; font-size: 20px; font-weight: 600;text-decoration: none;">Quick Links</li>
+                <li style="margin-bottom: 10px;">
+                  <a href="search" style=" none; color: inherit;">Search</a>
+                </li>
+                <li style="margin-bottom: 10px;">
+                  <a href="https://thumbprint.com/terms-of-use/" style=" none; color: inherit;" target="_blank">Terms of Use</a>
+                </li>
+                <li style="margin-bottom: 10px;">
+                  <a href="https://thumbprint.com/privacy/" style=" none; color: inherit;" target="_blank">Privacy Policy</a>
+                </li>
+                <li style="margin-bottom: 10px;">
+                  <a href="https://thumbprint.com/return-policy-and-limited-warranty/" style=" none; color: inherit;" target="_blank">Return Policy</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Full-width horizontal separator -->
+    <hr style="width: 100%; margin-top: 40px; margin-bottom: 40px;">
+
+    <!-- Footer text aligned with the image -->
+    <div style="text-align: center; font-size: 1.2em; color: white; margin-bottom:25px;">
+        © {{year}}, BMS Cat Shop Powered By Thumbprint
+    </div>
+
+    <style>
+        @media (max-width: 768px) {
+            .footerBox {
+                /* margin-left: 5%;
+                margin-right: 5%; */
+            }
+            .footerBox div {
+                flex: 1 1 100%;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            .footerBox img {
+                max-width: 80%;
+            }
+            .footerBox ul {
+                font-size: 1.2em;
+            }
+            .footerBox div hr {
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+            .footerBox div:last-child {
+                text-align: center;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footerBox ul {
+                font-size: 1em;
+            }
+            .footerBox img {
+                max-width: 70%;
+            }
+        }
+    </style>
+</footer>
